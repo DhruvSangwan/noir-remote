@@ -1,0 +1,6 @@
+websocket-client>=1.8,<2
+ytmusicapi>=1.8,<2
+screen-brightness-control>=0.24,<1
+pywin32>=306
+pycaw==20260921
+comtypes>=1.4,<2
