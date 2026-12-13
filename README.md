@@ -6,6 +6,16 @@ A lightweight, self-hosted Windows remote with a compact monochrome interface. O
 
 > Preview release — developed for Windows 11 / Python 3.12. The original implementation was tested on one Windows PC; the portable repository build requires additional Windows testing.
 
+## Interface
+
+<p align="center">
+  <img src="screenshots/music.png" width="30%" alt="Music playback">
+  <img src="screenshots/control.png" width="30%" alt="PC controls">
+  <img src="screenshots/touch.png" width="30%" alt="Remote touchpad">
+</p>
+
+More views: [Bedtime controls](screenshots/bedtime.png) · [Keyboard and clipboard](screenshots/keyboard-clipboard.png). Screenshots show the original Windows-tested Compact interface.
+
 ## Features
 
 - **Music:** YTM-RS playback, seek, current queue, search and play, recent tracks and sleep timer. Search results play immediately; adding global search results to the queue is not supported.
