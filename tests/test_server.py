@@ -47,3 +47,13 @@ class ServerTests(unittest.TestCase):
         groups=server._session_groups([session('Player.exe',.3),session('player.exe',.7),session('expired.exe',.5,2)])
         self.assertEqual(len(groups),1)
         self.assertEqual(groups['app:player.exe']['levels'],[.3,.7])
+
+    def test_display_power_actions(self):
+        with patch.object(server, 'monitor_power') as power:
+            server.schedule_action('display_off')
+            server.schedule_action('display_on')
+            self.assertEqual([c.args for c in power.call_args_list], [(False,), (True,)])
+    def test_bedtime_uses_hardware_standby(self):
+        with patch.object(server, 'monitor_power') as power, patch.object(server, 'native'):
+            server.schedule_action('bedtime')
+            power.assert_called_once_with(False)

@@ -140,7 +140,7 @@ def play_id(vid):
  exe=Path(os.environ.get('NOIR_YTM_EXE') or str(Path(os.environ['LOCALAPPDATA'])/'Programs'/'ytm-rs'/'ytm-rs.exe'))
  if not exe.is_file(): raise ValueError('YTM-RS executable not found')
  subprocess.Popen([str(exe),'https://music.youtube.com/watch?v='+vid],creationflags=0x08000000)
-from noir.display import monitor_brightness
+from noir.display import monitor_brightness, monitor_power
 
 def display_request(value=None):
  import pythoncom
@@ -160,11 +160,7 @@ def control_state():
  return dict(volume=v,power_remaining=remaining)
 def pc_action(action):
  if action in ('display_off','display_on'):
-  from ctypes import wintypes as w
-  f=ctypes.windll.user32.SendMessageTimeoutW
-  f.argtypes=[w.HWND,w.UINT,w.WPARAM,w.LPARAM,w.UINT,w.UINT,ctypes.POINTER(ctypes.c_size_t)]; f.restype=w.LPARAM
-  result=ctypes.c_size_t(); f(0xffff,0x112,0xf170,2 if action=='display_off' else -1,2,1000,ctypes.byref(result))
-  if action=='display_on': ctypes.windll.user32.mouse_event(1,1,0,0,0)
+  monitor_power(action=='display_on')
  elif action=='lock':
   if not ctypes.windll.user32.LockWorkStation(): raise OSError('Lock failed')
  elif action=='sleep':
@@ -183,6 +179,9 @@ def delayed_action(action):
   with (TOKEN_FILE.parent/'noir.log').open('a',encoding='utf-8') as f: f.write(time.strftime('%Y-%m-%d %H:%M:%S')+' '+action+': '+str(e)+'\n')
 def schedule_action(action):
  if action not in ('display_off','display_on','lock','sleep','shutdown','restart','bedtime'): raise ValueError('Unknown action')
+ if action in ('display_off','display_on','bedtime'):
+  pc_action(action)
+  return
  t=threading.Timer(.6,delayed_action,args=(action,));t.daemon=True;t.start()
 def power_timer(minutes):
  global power_job,power_deadline
